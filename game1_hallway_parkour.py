@@ -21,14 +21,16 @@ def do_init(gd):
              pygame.Rect(200, 300, 50, 200),  # Wall for parkour
              pygame.Rect(500, 200, 50, 300)]  
     gd.students = pygame.sprite.Group()
-    gd.students.add(NPC(300, gd.SCREEN_HEIGHT - 70, (0, 0, 255)))  # Blue student
-    gd.fortuna = NPC(600, gd.SCREEN_HEIGHT - 70, (255, 0, 0), speed=3)  # Red Fortuna
+    gd.students.add(NPC(gd, 300, gd.SCREEN_HEIGHT - 70, (0, 0, 255)))  # Blue student
+    gd.fortuna = NPC(gd, 600, gd.SCREEN_HEIGHT - 70, (255, 0, 0), speed=3)  # Red Fortuna
+    gd.uncle_jessie = NPC(gd, 400, gd.SCREEN_HEIGHT - 70, (128, 0, 128), speed=1, immune_to_stink=True)  # Purple Uncle Jessie, slow, immune
     gd.stink_clouds = []  # List of active clouds
 
 
 def do_update(gd):
     gd.player.update(gd.walls, gd.students, gd.fortuna, gd.stink_clouds)
     gd.fortuna.update(gd.walls, gd.stink_clouds)
+    gd.uncle_jessie.update(gd.walls, gd.stink_clouds)
     gd.students.update(gd.walls, gd.stink_clouds)
     gd.stink_clouds = [cloud for cloud in gd.stink_clouds if cloud.update()]  # Remove dissipated
 
@@ -37,6 +39,7 @@ def do_render(gd):
     for wall in gd.walls:
         pygame.draw.rect(gd.screen, (0, 255, 0), wall)
     gd.screen.blit(gd.fortuna.image, gd.fortuna.rect)
+    gd.screen.blit(gd.uncle_jessie.image, gd.uncle_jessie.rect)
     gd.students.draw(gd.screen)
     for cloud in gd.stink_clouds:
         cloud.draw(gd.screen)
